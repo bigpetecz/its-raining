@@ -1,7 +1,5 @@
 import React from 'react';
-import { Card as CardType, CardColor } from 'type/card';
-import { Player } from 'type/player';
-import { isValidMove } from 'utils/gameRules';
+import { Card as CardType, CardColor, Player, isValidMove } from '@game-rules/core';
 import { Card } from './Card';
 import styles from './PlayerHand.module.css';
 

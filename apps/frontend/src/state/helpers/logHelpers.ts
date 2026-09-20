@@ -1,5 +1,5 @@
 import { GameContext, StatusLogEntry } from 'state/context';
-import { ID } from 'type/player';
+import { ID } from '@game-rules/core';
 
 /**
  * Add a status log entry to the game context.

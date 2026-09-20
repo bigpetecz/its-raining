@@ -1,8 +1,7 @@
 import { assign, createMachine } from 'xstate';
 // Types
 import { GameContext, initialGameContext } from 'state/context';
-import { Card, CardColor } from 'type/card';
-import { Player } from 'type/player';
+import { Card, CardColor, Player } from '@game-rules/core';
 // Actions
 import { startGameAction } from 'state/actions/gameStart';
 import { playCardAction, drawCardAction } from 'state/actions/cardActions';

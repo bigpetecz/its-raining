@@ -1,6 +1,5 @@
 import { GameContext } from 'state/context';
-import { CardColor, SpecialCardType } from 'type/card';
-import { isSpecialCard } from 'utils/gameRules';
+import { CardColor, SpecialCardType, isSpecialCard } from '@game-rules/core';
 import { advanceTurn, handleAceSkip } from 'state/helpers/turnHelpers';
 import { addLogEntry } from 'state/helpers/logHelpers';
 import findIndex from 'lodash/findIndex';

@@ -1,4 +1,4 @@
-import { SpecialCardType } from 'type/card';
+import { SpecialCardType } from '@game-rules/core';
 
 /**
  * Penalty configuration for special cards.

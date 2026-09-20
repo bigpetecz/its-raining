@@ -1,5 +1,4 @@
-import { Card, CardColor, CardValue } from 'type/card';
-import { Player } from 'type/player';
+import { Card, CardColor, CardValue, Player } from '@game-rules/core';
 
 /**
  * Test utility functions for creating test data

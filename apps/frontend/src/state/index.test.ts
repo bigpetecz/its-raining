@@ -1,9 +1,8 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { CardColor, CardValue, SpecialCardType } from 'type/card';
+import { CardColor, CardValue, SpecialCardType, Card } from '@game-rules/core';
 import { gameMachine } from './index';
 import { interpret } from 'xstate';
 import { GameContext } from './index';
-import { Card } from 'type/card';
 import { createTestCard, createTestPlayer, getTestCards } from './test-utils';
 
 describe('Game Mechanics - Playing Cards and Special Effects', () => {

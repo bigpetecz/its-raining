@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Card as CardType, CardColor } from 'type/card';
-import { Player } from 'type/player';
+import { Card as CardType, CardColor, Player } from '@game-rules/core';
 import { PlayerHand } from './PlayerHand';
 import { ColorSelector } from './ColorSelector';
 import styles from './Players.module.css';

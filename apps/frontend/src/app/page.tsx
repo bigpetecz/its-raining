@@ -8,8 +8,7 @@ import { Card } from '../component/Card';
 import { GameStatusLog } from '../component/GameStatusLog';
 import { useMachine } from '@xstate/react';
 import { gameMachine } from '../state';
-import { Card as CardType, CardColor } from '../type/card';
-import { Player } from '../type/player';
+import { Card as CardType, CardColor, Player } from '@game-rules/core';
 import { ENV } from '../config/environment';
 import styles from './page.module.css';
 

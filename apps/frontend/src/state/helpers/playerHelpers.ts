@@ -1,6 +1,4 @@
-import { Player } from 'type/player';
-import { SpecialCardType } from 'type/card';
-import { isSpecialCard } from 'utils/gameRules';
+import { Player, SpecialCardType, isSpecialCard } from '@game-rules/core';
 
 /**
  * Check if a player has an Ace in their hand.

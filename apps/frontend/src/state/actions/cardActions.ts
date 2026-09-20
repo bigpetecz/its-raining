@@ -1,6 +1,5 @@
 import { GameContext } from 'state/context';
-import { Card, SpecialCardType } from 'type/card';
-import { isSpecialCard } from 'utils/gameRules';
+import { Card, SpecialCardType, isSpecialCard } from '@game-rules/core';
 import { shuffle } from 'utils/array';
 import findIndex from 'lodash/findIndex';
 import { addLogEntry } from 'state/helpers/logHelpers';

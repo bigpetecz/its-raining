@@ -1,5 +1,5 @@
-import { Card, CardColor, SpecialCardType } from 'type/card';
-import { ID, Player } from 'type/player';
+import { Card, CardColor, SpecialCardType, Player } from '@game-rules/core';
+import { ID } from '@game-rules/core';
 
 /**
  * Represents a single entry in the game status log.

@@ -25,6 +25,7 @@ export default defineConfig({
       'state': path.resolve(__dirname, './src/state'),
       'type': path.resolve(__dirname, './src/type'),
       'utils': path.resolve(__dirname, './src/utils'),
+      '@game-rules/core': path.resolve(__dirname, '../../packages/game-rules/src/index.ts'),
     },
   },
 });

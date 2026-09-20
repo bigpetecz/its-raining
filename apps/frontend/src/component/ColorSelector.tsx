@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CardColor } from 'type/card';
+import { CardColor } from '@game-rules/core';
 import styles from './ColorSelector.module.css';
 
 interface ColorSelectorProps {

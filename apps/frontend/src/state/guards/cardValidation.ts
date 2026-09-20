@@ -1,6 +1,5 @@
 import { GameContext } from 'state/context';
-import { Card } from 'type/card';
-import { isValidMove } from 'utils/gameRules';
+import { Card, isValidMove } from '@game-rules/core';
 
 /**
  * Guard: Check if a card play is valid

@@ -1,4 +1,4 @@
-import { CardColor, cardNumericValue, CardValue } from "type/card";
+import { CardColor, cardNumericValue, CardValue } from "@game-rules/core";
 
 export const createDeck =
     () =>  {

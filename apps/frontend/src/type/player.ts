@@ -1,10 +1,2 @@
-import { Card } from "type/card";
-
-export type ID = string;
-
-export interface Player {
-    id: ID;
-    name: string;
-    color: string;
-    inHand: Card[];
-}
+// Re-export from shared package for backward compatibility
+export type { Player, ID } from '@game-rules/core';

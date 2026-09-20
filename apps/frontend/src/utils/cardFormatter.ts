@@ -1,5 +1,4 @@
-import { Card } from 'type/card';
-import { Player } from 'type/player';
+import { Card, Player } from '@game-rules/core';
 
 /**
  * Format a card for display in logs

@@ -1,4 +1,9 @@
-interface CardSymbol {
+/**
+ * Card Types - Shared across frontend and backend
+ * Contains all card enums, interfaces, and utilities
+ */
+
+export interface CardSymbol {
     value: CardValue;
     numericValue: number;
 }
@@ -28,7 +33,7 @@ export enum SpecialCardType {
     KingOfSpades = 'KING_SPADES_DRAW_4' // Draw 4 cards
 }
 
-export const cardNumericValue = {
+export const cardNumericValue: Record<CardValue, number> = {
     [CardValue.Seven]: 7,
     [CardValue.Eight]: 8,
     [CardValue.Nine]: 9,
@@ -47,5 +52,5 @@ export interface Card {
 
 export const getCardSymbol = (value: CardValue): CardSymbol => ({
     value,
-    numericValue: cardNumericValue[value]    
+    numericValue: cardNumericValue[value]
 })

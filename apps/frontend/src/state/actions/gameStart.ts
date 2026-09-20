@@ -1,6 +1,5 @@
 import { GameContext, StatusLogEntry } from 'state/context';
-import { SpecialCardType } from 'type/card';
-import { Player } from 'type/player';
+import { SpecialCardType, Player } from '@game-rules/core';
 import { shuffle } from 'utils/array';
 import { createDeck } from 'utils/cards';
 import { isSpecialCard, selectRandomColor } from 'utils/gameRules';

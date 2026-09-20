@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Card, CardColor } from 'type/card';
+import { Card, CardColor } from '@game-rules/core';
 import styles from './DeckOfCards.module.css';
 
 interface DeckOfCardsProps {

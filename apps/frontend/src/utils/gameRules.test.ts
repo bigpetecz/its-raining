@@ -1,12 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import { Card, CardColor, CardValue, SpecialCardType } from 'type/card';
+import { Card, CardColor, CardValue, SpecialCardType } from '@game-rules/core';
 import { 
   isSpecialCard, 
   isValidMove, 
   getDrawCount, 
   canStackSpecialCard,
   getCardDescription 
-} from './gameRules';
+} from '@game-rules/core';
 
 // Helper function to create a test card
 const createCard = (value: CardValue, color: CardColor): Card => ({
