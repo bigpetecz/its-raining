@@ -1,0 +1,20 @@
+# Ignorovat závislosti a virtuální prostředí
+node_modules/
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+
+# Ignorovat buildy a cache
+dist/
+build/
+.next/
+.out/
+.cache/
+
+# Ignorovat velké logy a databáze
+*.log
+*.sqlite
+*.db
+.git/

@@ -139,16 +139,78 @@ interface GameMove {
 ```
 
 ### 2.4 Game State Snapshots Collection
+
+The snapshots collection stores the complete state of the game at specific points, allowing for game reconstruction when players reconnect.
+
 ```typescript
 interface GameStateSnapshot {
   _id: ObjectId;
   gameId: ObjectId;
   moveNumber: number;
   timestamp: Date;
-  gameState: any; // Full game state after move
   playerId: string; // Who made the move
+
+  // Game metadata
+  gameNumber: number; // Sequence in room
+  status: 'setup' | 'playing' | 'finished';
+
+  // Player state
+  players: {
+    userId: string;
+    username: string;
+    handSize: number;
+    position: number;
+    color: string;
+    status: 'playing' | 'disconnected' | 'left';
+  }[];
+
+  // Game board
+  deck: Card[]; // Full deck state (shuffled)
+  game: Card[]; // All played cards
+  topCard: Card | null;
+  discardedCards: Card[]; // For special cards like +4
+
+  // Special state
+  mustDrawCards: boolean;
+  consecutiveDrawCards: number;
+  penaltyCardType?: string;
+  selectedColor?: string;
+  awaitingColorSelection: boolean;
+  awaitingAceResponse: boolean;
+  skippedPlayers: number;
+
+  // Game flow
+  playerTurn: string | null;
+  gameStatus: string;
+
+  // Move context
+  lastMove: {
+    action: 'play_card' | 'draw_card' | 'select_color';
+    payload: any;
+    timestamp: Date;
+  };
+
+  // For reconstruction
+  previousSnapshotId?: ObjectId; // Chain snapshots
 }
 ```
+
+**Snapshot Strategy:**
+- Snapshots are taken after every significant move (play card, draw card, color selection)
+- Additional snapshots are created after game initialization and completion
+- A circular buffer maintains the last 50 snapshots per game for reconstruction
+- Old snapshots are archived after game completion
+
+**Reconstruction Process:**
+1. Find the most recent snapshot for the game
+2. Follow the snapshot chain to get the full history
+3. Replay moves from that point if needed
+4. Send the snapshot to the reconnecting player
+
+**Privacy Considerations:**
+- Never store actual card hands in snapshots
+- Only store hand sizes for each player
+- Critical game state is encrypted at rest
 
 ---
 
