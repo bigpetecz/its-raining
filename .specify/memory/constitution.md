@@ -1,50 +1,137 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+## Sync Impact Report
+- Version change: 0.1.0 (new constitution)
+- Added sections: Core Principles, Development Practices, Architecture Guidelines, Governance
+- No modified or removed principles (new document)
+- TODOs: None
+-->
+# It's Raining Constitution
+
+A formal declaration of architectural principles, development practices, and governance rules for the multiplayer card game platform.
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Authoritative Backend (NON-NEGOTIABLE)
+The backend is the single source of truth for all game state and validation logic.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+**Rules:**
+- All moves must be validated on the backend before application
+- Game state changes originate from backend services only
+- Frontend optimistic updates are for UX only and must be reconciled with authoritative backend state
+- No game logic is trusted from client-side without server validation
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+**Rationale:** Prevents cheating, ensures consistency across all clients, and maintains data integrity.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Shared Game Logic Package
+All game rules, types, and validation logic are implemented in a shared `@game-rules/core` package used by both frontend and backend.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+**Rules:**
+- Game rules functions (`isValidMove`, `isSpecialCard`, etc.) are pure functions with no dependencies
+- Card types (`Card`, `CardColor`, `CardValue`) are defined once and reused everywhere
+- Changes to game logic require updates to the shared package first
+- Both frontend and backend import from `@game-rules/core`
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**Rationale:** Ensures consistency between client and server implementations, reduces code duplication, and simplifies maintenance.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. Test-First Development (NON-NEGOTIABLE)
+Test-Driven Development (TDD) is mandatory for all new features and modifications.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+**Rules:**
+- Tests are written before implementation code
+- Red-Green-Refactor cycle must be followed strictly
+- Test coverage must exceed 80% for all packages
+- Integration tests verify shared package usage on both frontend and backend
+- Tests are comprehensive and cover edge cases
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**Rationale:** Ensures code quality, prevents regressions, and documents expected behavior.
+
+### IV. Security-First Validation
+All user inputs are validated on the backend with zero trust of client-side data.
+
+**Rules:**
+- User authentication via JWT is required for all game actions
+- Player ownership of cards must be verified before any move
+- Turn order is enforced by the backend
+- Rate limiting (1 move per 500ms) prevents spam
+- All moves are logged for auditability
+
+**Rationale:** Prevents cheating, ensures fair gameplay, and protects against abuse.
+
+### V. Performance & Network Efficiency
+Optimizations are implemented to minimize latency and bandwidth usage.
+
+**Rules:**
+- Only necessary data is sent over the network (deltas, not full state)
+- Optimistic updates provide responsive UX while backend validates
+- State synchronization happens seamlessly after validation
+- Move latency must remain under 100ms
+- Broadcast only changed fields, not full game state
+
+**Rationale:** Provides responsive user experience while maintaining data integrity.
+
+## Development Practices
+
+### Code Organization
+- **Package Structure**: `@game-rules/core` contains shared logic, frontend/backend use it
+- **TypeScript**: All code is strongly typed with comprehensive interfaces
+- **Nx Monorepo**: Shared package and applications are managed together
+- **CSS Modules**: Component-scoped styling for maintainability
+
+### Branch Management
+- Feature branches are created from `main`
+- Pull requests require code review before merging
+- Commit messages follow conventional commits format
+- Squash merges are used for small changes
+
+### Documentation Requirements
+- **ARCHITECTURE.md**: Detailed technical documentation per package
+- **README.md**: Usage examples and quick start guides
+- **TypeDoc**: API documentation generated from TypeScript comments
+- **In-line Comments**: Complex logic requires explanatory comments
+
+## Architecture Guidelines
+
+### State Management
+- **XState**: Used for frontend state machine management
+- **Backend Services**: NestJS services manage authoritative game state
+- **Optimistic Updates**: Frontend predicts moves for UX, backend validates
+- **Reconciliation**: Client state is updated with authoritative server state
+
+### Multiplayer Coordination
+- **WebSocket**: Real-time communication via Socket.IO
+- **Room Management**: Backend manages game rooms and player presence
+- **Queue System**: Players can join mid-game via waiting queue
+- **Reconnection**: Grace period (15 seconds) for disconnected players
+
+### Data Flow
+```
+Frontend → Optimistic Update (UX) → Backend Validation → State Update → Broadcast → All Clients Sync
+```
+
+### Error Handling
+- Backend returns specific error codes (`ILLEGAL_MOVE`, `NOT_YOUR_TURN`, etc.)
+- Frontend displays user-friendly messages based on error codes
+- Invalid moves are rejected and optimistic state is reverted
+- Connection issues trigger reconnection flows
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+### Amendment Procedure
+1. Proposed changes are documented in GitHub issues
+2. Changes require discussion and approval from maintainers
+3. Updates to shared package must maintain backward compatibility where possible
+4. Breaking changes require major version bump and migration guide
+5. All changes must include comprehensive tests
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+### Versioning Policy
+- **MAJOR**: Breaking changes, backward incompatible updates
+- **MINOR**: New features, additional functionality
+- **PATCH**: Bug fixes, documentation updates
+
+### Compliance Review
+- All pull requests are reviewed for constitution compliance
+- CI/CD pipeline enforces test coverage requirements
+- Architecture decision records (ADRs) document major design choices
+- Technical debt is tracked and addressed regularly
+
+**Version**: 0.1.0 | **Ratified**: 2026-09-22 | **Last Amended**: 2026-09-22
