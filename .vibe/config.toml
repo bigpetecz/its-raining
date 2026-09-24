@@ -1,0 +1,7 @@
+[[mcp_servers]]
+name = "nx-mcp"
+transport = "streamable-http"
+url = "http://127.0.0.1:9921/mcp"
+startup_timeout_sec = 60
+tool_timeout_sec = 120
+

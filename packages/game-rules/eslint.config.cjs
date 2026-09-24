@@ -1,7 +1,8 @@
-const baseConfig = require('../.eslintrc.base.json');
+// Import the root ESLint config
+const rootConfig = require('../eslint.config.js').default;
 
 module.exports = [
-  ...baseConfig,
+  ...rootConfig,
   {
     files: ['**/*.json'],
     rules: {

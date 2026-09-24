@@ -1,13 +1,13 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Card as CardType, CardColor } from '@game-rules/core';
-import styles from './Card.module.css';
+import React from 'react'
+import { motion } from 'framer-motion'
+import { Card as CardType, CardColor } from '@game-rules/core'
+import styles from './Card.module.css'
 
 interface CardProps {
-  card: CardType;
-  isPlayable?: boolean;
-  onClick?: () => void;
-  disabled?: boolean;
+  card: CardType
+  isPlayable?: boolean
+  onClick?: () => void
+  disabled?: boolean
 }
 
 export const Card: React.FC<CardProps> = ({
@@ -16,8 +16,8 @@ export const Card: React.FC<CardProps> = ({
   onClick,
   disabled = false,
 }) => {
-  const isRed = [CardColor.Hearts, CardColor.Diamonds].includes(card.color);
-  const colorClass = isRed === true ? styles.red : styles.black;
+  const isRed = [CardColor.Hearts, CardColor.Diamonds].includes(card.color)
+  const colorClass = isRed === true ? styles.red : styles.black
 
   return (
     <motion.div
@@ -32,5 +32,5 @@ export const Card: React.FC<CardProps> = ({
       <div className={`${styles.symbol} ${colorClass}`}>{card.color}</div>
       <div className={`${styles.value} ${colorClass}`}>{card.symbol.value}</div>
     </motion.div>
-  );
-};
+  )
+}

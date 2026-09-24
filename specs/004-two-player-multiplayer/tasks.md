@@ -29,8 +29,8 @@ description: "Task list for Two-Player Multiplayer feature implementation"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create project structure per implementation plan in `/specs/004-two-player-multiplayer/plan.md`
-- [ ] T002 Initialize TypeScript project with NestJS dependencies
+- [X] T001 Create project structure per implementation plan in `/specs/004-two-player-multiplayer/plan.md`
+- [X] T002 Initialize TypeScript project with NestJS dependencies
 - [ ] T003 [P] Configure ESLint and Prettier for TypeScript
 - [ ] T004 Setup WebSocket server with Socket.IO
 - [ ] T005 Initialize React frontend with XState for state management

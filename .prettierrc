@@ -1,6 +1,14 @@
 {
   "trailingComma": "all",
   "singleQuote": true,
+  "printWidth": 80,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": false,
+  "bracketSpacing": true,
+  "jsxBracketSameLine": false,
+  "arrowParens": "always",
+  "endOfLine": "auto",
   "overrides": [
     {
       "files": ".editorconfig",
