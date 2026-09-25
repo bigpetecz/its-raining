@@ -31,9 +31,9 @@ description: "Task list for Two-Player Multiplayer feature implementation"
 
 - [X] T001 Create project structure per implementation plan in `/specs/004-two-player-multiplayer/plan.md`
 - [X] T002 Initialize TypeScript project with NestJS dependencies
-- [ ] T003 [P] Configure ESLint and Prettier for TypeScript
-- [ ] T004 Setup WebSocket server with Socket.IO
-- [ ] T005 Initialize React frontend with XState for state management
+- [X] T003 [P] Configure ESLint and Prettier for TypeScript
+- [X] T004 Setup WebSocket server with Socket.IO
+- [X] T005 Initialize React frontend with XState for state management
 
 ---
 
@@ -41,13 +41,13 @@ description: "Task list for Two-Player Multiplayer feature implementation"
 
 **Purpose**: Core infrastructure that MUST be complete before ANY user story can be implemented
 
-- [ ] T006 Setup JWT authentication middleware for player identification
-- [ ] T007 [P] Implement room state management service in `backend/src/services/room.service.ts`
-- [ ] T008 [P] Create game state validation service in `backend/src/services/game-validation.service.ts`
-- [ ] T009 Setup WebSocket connection manager in `backend/src/websockets/gateway.ts`
-- [ ] T010 Create in-memory cache for active game rooms
-- [ ] T011 Implement rate limiting middleware (1 move per 500ms)
-- [ ] T012 Setup game move logging system
+- [X] T006 Setup JWT authentication middleware for player identification
+- [X] T007 [P] Implement room state management service in `backend/src/services/room.service.ts`
+- [X] T008 [P] Create game state validation service in `backend/src/services/game-validation.service.ts`
+- [X] T009 Setup WebSocket connection manager in `backend/src/websockets/gateway.ts`
+- [X] T010 Create in-memory cache for active game rooms
+- [X] T011 Implement rate limiting middleware (1 move per 500ms)
+- [X] T012 Setup game move logging system
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 

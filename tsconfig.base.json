@@ -1,24 +1,24 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
-    "moduleResolution": "node",
-    "target": "es2015",
-    "module": "esnext",
+    "baseUrl": ".",
+    "moduleResolution": "NodeNext",
+    "target": "ES2023",
+    "module": "NodeNext",
     "lib": ["dom", "dom.iterable", "esnext"],
     "skipLibCheck": true,
-    "baseUrl": ".",
     "paths": {
-      "component/*": ["apps/frontend/src/component/*"],
-      "component": ["apps/frontend/src/component"],
-      "config/*": ["apps/frontend/src/config/*"],
-      "config": ["apps/frontend/src/config"],
-      "state/*": ["apps/frontend/src/state/*"],
-      "state": ["apps/frontend/src/state"],
-      "type/*": ["apps/frontend/src/type/*"],
-      "type": ["apps/frontend/src/type"],
-      "utils/*": ["apps/frontend/src/utils/*"],
-      "utils": ["apps/frontend/src/utils"],
-      "@game-rules/core": ["packages/game-rules/src/index.ts"]
+      "component/*": ["./apps/frontend/src/component/*"],
+      "component": ["./apps/frontend/src/component"],
+      "config/*": ["./apps/frontend/src/config/*"],
+      "config": ["./apps/frontend/src/config"],
+      "state/*": ["./apps/frontend/src/state/*"],
+      "state": ["./apps/frontend/src/state"],
+      "type/*": ["./apps/frontend/src/type/*"],
+      "type": ["./apps/frontend/src/type"],
+      "utils/*": ["./apps/frontend/src/utils/*"],
+      "utils": ["./apps/frontend/src/utils"],
+      "@game-rules/core": ["./packages/game-rules/src/index.ts"]
     }
   }
 }

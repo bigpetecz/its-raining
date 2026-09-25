@@ -15,6 +15,13 @@
 			"problemMatcher": [],
 			"label": "npm: test",
 			"detail": "react-scripts test"
+		},
+		{
+			"type": "npm",
+			"script": "backend:dev",
+			"problemMatcher": [],
+			"label": "npm: backend:dev",
+			"detail": "nx run backend:dev"
 		}
 	]
 }
